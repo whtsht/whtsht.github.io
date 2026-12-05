@@ -1,0 +1,11 @@
+{{- $targets := cond (gt (len .Translations) 0) .AllTranslations $.Site.Home.AllTranslations -}}
+<ul class="menu menu--desktop menu--language-selector">
+  <li class="menu__trigger">{{ .Language.Label }}&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      {{ range $targets }}
+        <li><a href="{{ .Permalink }}">{{ .Language.Label }}</a></li>
+      {{ end }}
+    </ul>
+  </li>
+</ul>

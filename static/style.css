@@ -1,0 +1,16 @@
+/* The theme uses the same font size (1.4rem) for h1-h3. */
+
+.post-content h2 {
+  font-size: 1.4rem;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent), transparent 50%);
+}
+
+.post-content h3 {
+  font-size: 1.15rem;
+}
+
+/* The h2 underline of the References heading already separates the footnotes. */
+.post-content .footnotes hr {
+  display: none;
+}

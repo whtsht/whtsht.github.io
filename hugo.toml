@@ -1,0 +1,92 @@
+baseURL = 'https://whtsht.github.io/'
+defaultContentLanguage = 'ja'
+title = 'whtsht'
+theme = 're-terminal'
+
+[params]
+  contentTypeName = 'posts'
+  subtitle = 'WHTSHT Holds Thoughts, Scribbles, Hacks & Tinkering'
+  themeColor = 'blue'
+  favicon = 'https://avatars.githubusercontent.com/u/85547207?v=4'
+  showLanguageSelector = true
+
+  [params.logo]
+    logoText = 'whtsht'
+
+# Remove line breaks between East Asian characters so that Japanese text
+# can be wrapped in the source without inserting spaces in the output.
+[markup.goldmark.extensions.cjk]
+  enable = true
+  eastAsianLineBreaks = true
+  eastAsianLineBreaksStyle = 'css3draft'
+
+[[cascade]]
+  [cascade.params]
+    author = 'whtsht'
+  [cascade.target]
+    path = '/posts/**'
+
+[languages]
+  [languages.ja]
+    locale = 'ja-jp'
+    label = '日本語'
+    weight = 1
+    [languages.ja.params]
+      readMore = '続きを読む'
+      readOtherPosts = 'ほかの記事を読む'
+      newerPosts = '新しい記事'
+      olderPosts = '古い記事'
+    [[languages.ja.menus.main]]
+      identifier = 'posts'
+      name = 'Posts'
+      pageRef = '/posts'
+      weight = 10
+    [[languages.ja.menus.main]]
+      identifier = 'tags'
+      name = 'Tags'
+      pageRef = '/tags'
+      weight = 20
+    [[languages.ja.menus.main]]
+      identifier = 'about'
+      name = 'About'
+      pageRef = '/about'
+      weight = 30
+    [[languages.ja.menus.main]]
+      identifier = 'rss'
+      name = 'RSS'
+      url = '/index.xml'
+      weight = 40
+  [languages.en]
+    locale = 'en-us'
+    label = 'English'
+    weight = 2
+    [languages.en.params]
+      readMore = 'Read more'
+      readOtherPosts = 'Read other posts'
+      newerPosts = 'Newer posts'
+      olderPosts = 'Older posts'
+    [[languages.en.menus.main]]
+      identifier = 'posts'
+      name = 'Posts'
+      pageRef = '/posts'
+      weight = 10
+    [[languages.en.menus.main]]
+      identifier = 'tags'
+      name = 'Tags'
+      pageRef = '/tags'
+      weight = 20
+    [[languages.en.menus.main]]
+      identifier = 'about'
+      name = 'About'
+      pageRef = '/about'
+      weight = 30
+    [[languages.en.menus.main]]
+      identifier = 'rss'
+      name = 'RSS'
+      url = '/en/index.xml'
+      weight = 40
+
+# Store processed images in the cache directory so that the GitHub Actions
+# workflow can cache them between builds.
+[caches.images]
+  dir = ':cacheDir/images'
