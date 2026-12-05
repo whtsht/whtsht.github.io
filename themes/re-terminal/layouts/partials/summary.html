@@ -1,0 +1,4 @@
+{{- /* Remove footnote references from the summary, because the footnotes
+       themselves are not included in it. */ -}}
+{{- $summary := .Summary | replaceRE `<sup id="fnref:[^"]*">.*?</sup>` "" | safeHTML -}}
+{{- return $summary -}}
